@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ماركت الحسين | نموذج متطلبات الأعمال</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6f2;color:#173427;font-family:Tahoma,Arial,sans-serif;line-height:1.7}
+header{background:#145c37;color:white;padding:30px 18px}main,header .inner{max-width:850px;margin:auto}
+h1,h2,p{margin:0 0 10px}h1{font-size:clamp(24px,5vw,36px)}header p{color:#d7eddf}
+main{padding:16px}.progress{position:sticky;top:0;background:#fff;z-index:2;padding:12px 16px;border-radius:12px;box-shadow:0 2px 12px #163b2415;margin-bottom:16px}
+.track{height:9px;background:#e0e9df;border-radius:20px;overflow:hidden}.bar{height:100%;background:#23864c;width:0;transition:width .2s}
+section{background:white;border:1px solid #dce6dc;border-radius:16px;padding:20px;margin-bottom:16px}
+h2{font-size:21px;color:#145c37;border-bottom:1px solid #e1e9df;padding-bottom:9px}
+fieldset{border:0;padding:0;margin:18px 0 22px;min-width:0}legend{font-weight:bold;margin-bottom:8px;padding:0}
+.choices{display:flex;flex-wrap:wrap;gap:8px}.choice{border:1px solid #cfddcf;border-radius:10px;padding:8px 12px;cursor:pointer;background:#fafcf9;display:flex;align-items:center;gap:7px}
+.choice:has(input:checked){background:#e0f2e3;border-color:#23864c;color:#145c37}
+input[type=radio],input[type=checkbox]{accent-color:#187442;width:17px;height:17px;margin:0}
+input[type=text],input[type=number],textarea{width:100%;padding:11px;border:1px solid #c9d7ca;border-radius:9px;font:inherit;color:inherit;background:#fff}
+textarea{min-height:85px;resize:vertical}.hint{font-size:13px;color:#526859;margin:5px 0}
+button{font:inherit;border:0;border-radius:10px;padding:10px 17px;cursor:pointer;background:#17683c;color:white}
+button.secondary{background:#e2ece2;color:#19452a}.actions{display:flex;gap:9px;flex-wrap:wrap}.status{color:#356043;font-size:14px;margin-top:8px}
+@media print{body{background:white}.progress,.actions,.status{display:none}section{break-inside:avoid}header{color:#173427;background:white}}
+</style>
+</head>
+<body>
+<header><div class="inner"><h1>ماركت الحسين</h1><p>نموذج تحديد نموذج الأعمال ومتطلبات تطبيق السوبر ماركت</p><p>اختار الإجابة المناسبة لكل سؤال. بعض الأسئلة تسمح بأكثر من اختيار.</p></div></header>
+<main>
+<div class="progress"><div id="count" aria-live="polite"></div><div class="track"><div class="bar" id="bar"></div></div></div>
+<form id="form"></form>
+<section><h2>حفظ وإرسال الإجابات</h2><p>نزّل ملف الإجابات وشاركه مع محلل المشروع. تُحفظ الإجابات تلقائياً في هذا المتصفح إذا كان التخزين متاحاً.</p>
+<div class="actions"><button id="export" type="button">تنزيل الإجابات</button><button class="secondary" id="print" type="button">طباعة / PDF</button><button class="secondary" id="reset" type="button">مسح الإجابات</button></div><div class="status" id="status" role="status"></div></section>
+</main>
+<script>
+const sections=[
+['هوية المشروع',[
+['اسم المشروع أو الشركة','text'],['هل يوجد محل قائم؟','one',['نعم','لا','قيد التجهيز']],['نوع النشاط','one',['سوبر ماركت واحد','عدة فروع','منصة لبائعين متعددين','غير محدد']],['مدينة الإطلاق','text'],['مناطق التوصيل الأولى','text'],['الهدف الأساسي','many',['زيادة المبيعات','الوصول لعملاء جدد','تسهيل الطلب','التوسع الجغرافي','تقليل تكلفة التشغيل']]]],
+['العملاء والقيمة المقدمة',[
+['من العملاء المستهدفون؟','many',['الأسر','الأفراد','المطاعم والكافيهات','المكاتب والشركات']],['أهم سبب لاستخدام التطبيق','many',['الأسعار والعروض','سرعة التوصيل','جودة المنتجات','سهولة الطلب','تنوع المنتجات']],['هل يسمح بالطلب دون حساب؟','one',['نعم','لا','لاحقاً']],['قيمة الطلب المتوقعة بالجنيه','one',['أقل من 200','200–499','500–999','1000 أو أكثر','غير معروف']],['برنامج الولاء','one',['عند الإطلاق','لاحقاً','غير مطلوب']]]],
+['المنتجات والمخزون',[
+['الفئات المطلوبة','many',['خضار وفاكهة','ألبان وأجبان','لحوم ودواجن','مواد غذائية ومعلبات','مخبوزات','مشروبات','منظفات']],['ملكية المخزون','one',['الماركت','البائعون','مختلط','غير محدد']],['طريقة البيع','many',['بالقطعة','بالكيلو','باللتر','بالعبوة']],['عند نفاد المنتج','one',['إلغاء المنتج مع تعديل الإجمالي','اقتراح بديل بموافقة العميل','الاتصال بالعميل','غير محدد']],['إدارة المخزون','one',['لكل فرع','مخزون مركزي','فرع واحد','غير محدد']],['تحديث الأسعار والمخزون','one',['يدوياً بواسطة الموظف','ربط بنظام المحل','الطريقتان','غير محدد']]]],
+['التسعير والإيرادات',[
+['مصادر الإيراد','many',['هامش بيع المنتجات','رسوم التوصيل','عمولة البائعين','اشتراكات']],['متوسط هامش الربح الإجمالي للمنتجات','one',['أقل من 10%','10–19%','20–29%','30% فأكثر','غير معروف']],['الحد الأدنى للطلب بالجنيه','number'],['رسوم التوصيل بالجنيه','number'],['التوصيل المجاني','one',['فوق قيمة طلب محددة','لكل الطلبات','غير متاح','غير محدد']],['قيمة حد التوصيل المجاني إن وجد','number'],['تمويل الخصومات','one',['الماركت','المورد','مشترك','لا توجد خصومات']]]],
+['التوصيل والتشغيل',[
+['من ينفذ التوصيل؟','one',['موظفون تابعون للماركت','شركة خارجية','الاثنان']],['مدة التوصيل المستهدفة','one',['أقل من 30 دقيقة','30–60 دقيقة','1–2 ساعة','حسب المنطقة']],['نطاق التوصيل','one',['مناطق محددة','نصف قطر حول الفرع','حسب شركة التوصيل']],['جدولة الطلبات','one',['متاحة','غير متاحة','لاحقاً']],['تجهيز الطلبات','one',['موظف متخصص','موظفو المحل','مخزن مستقل']],['عند فشل التوصيل','one',['إعادة المحاولة','إلغاء الطلب','التواصل مع العميل لتحديد موعد']]]],
+['الطلبات والدفع',[
+['طرق الدفع عند الإطلاق','many',['كاش عند الاستلام','بطاقة بنكية','محفظة إلكترونية']],['متى يسمح بالإلغاء؟','one',['قبل قبول الطلب','قبل بدء التجهيز','قبل خروج المندوب','حسب موافقة الإدارة']],['سياسة الاسترداد','one',['مراجعة كل حالة','استرداد تلقائي للمنتج الناقص','تواصل مع الدعم أولاً']],['تغير وزن المنتج بعد التجهيز','one',['تعديل الإجمالي بعد موافقة العميل','الالتزام بالسعر الأول','غير محدد']],['تتبع الطلب','one',['حالات الطلب فقط','موقع المندوب على الخريطة','غير مطلوب']]]],
+['الإدارة والتقارير',[
+['الأدوار المطلوبة','many',['مالك','مدير فرع','مسؤول مخزون','موظف تجهيز','مندوب توصيل','دعم العملاء','محاسب']],['التقارير المطلوبة','many',['المبيعات','الأرباح','المخزون','المنتجات الأكثر مبيعاً','الخصومات','أداء التوصيل']],['إدارة العروض','one',['المالك','مدير الفرع','مسؤول تسويق']],['الموافقة على الاسترداد','one',['المالك','مدير الفرع','الدعم وفق قواعد محددة']]]],
+['الميزانية والأهداف',[
+['ميزانية التأسيس بالجنيه','number'],['التكلفة التشغيلية الشهرية بالجنيه','number'],['ميزانية التسويق الشهرية بالجنيه','number'],['تكلفة التوصيل الفعلية للطلب بالجنيه','number'],['عدد الطلبات اليومية المستهدف','number'],['مؤشر النجاح الأول','one',['الإيرادات','صافي الربح','عدد الطلبات','تكرار الشراء','رضا العملاء']],['قنوات التسويق','many',['فيسبوك وإنستجرام','إعلانات مدفوعة','عروض المحل','إحالات العملاء','واتساب']]]],
+['نطاق التطبيق',[
+['المنصات المطلوبة','many',['Android','iOS','موقع للعملاء','لوحة إدارة ويب']],['اللغات','many',['العربية','الإنجليزية']],['ميزات الإطلاق الإضافية','many',['المفضلة','الكوبونات','الإشعارات','نقاط الولاء','دعم داخل التطبيق','تعدد الفروع']],['موعد الإطلاق','one',['خلال شهر','خلال 2–3 أشهر','خلال 4–6 أشهر','لاحقاً','غير محدد']],['متطلبات أو ملاحظات إضافية','long']]]
+];
+const form=document.getElementById('form'), key='market-hussein-business-v1', fields=[];
+function el(tag,txt){const e=document.createElement(tag);if(txt!==undefined)e.textContent=txt;return e}
+sections.forEach(([title,qs],s)=>{
+const sec=el('section');sec.append(el('h2',(s+1)+' · '+title));form.append(sec);
+qs.forEach(([q,type,opts],i)=>{
+const id='q'+s+'_'+i, fs=el('fieldset');fs.append(el('legend',q));sec.append(fs);fields.push({id,q,section:title,type});
+if(opts){const group=el('div');group.className='choices';fs.append(group);
+opts.forEach(v=>{const label=el('label');label.className='choice';const input=el('input');input.type=type==='many'?'checkbox':'radio';input.name=id;input.value=v;label.append(input,el('span',v));group.append(label)});
+}else{const input=el(type==='long'?'textarea':'input');if(type!=='long'){input.type=type;if(type==='number'){input.min='0';input.step='any'}}input.name=id;input.setAttribute('aria-label',q);input.placeholder=type==='number'?'أدخل الرقم إن كان معروفاً':'اكتب إجابتك';fs.append(input)}
+});
+});
+function answers(){return fields.map(f=>{const inputs=[...form.querySelectorAll('[name="'+f.id+'"]')];return {...f,value: f.type==='many'?inputs.filter(x=>x.checked).map(x=>x.value):f.type==='one'?(inputs.find(x=>x.checked)?.value||''):inputs[0].value.trim()}})}
+function progress(){const n=answers().filter(f=>Array.isArray(f.value)?f.value.length:f.value!=='').length;document.getElementById('count').textContent='تمت الإجابة عن '+n+' من '+fields.length+' سؤالاً';document.getElementById('bar').style.width=(100*n/fields.length)+'%'}
+function save(){progress();try{localStorage.setItem(key,JSON.stringify(answers()));document.getElementById('status').textContent='تم حفظ التقدم في المتصفح.'}catch(e){document.getElementById('status').textContent='الحفظ المحلي غير متاح. نزّل الإجابات قبل إغلاق الصفحة.'}}
+try{const saved=JSON.parse(localStorage.getItem(key)||'[]');saved.forEach(f=>{form.querySelectorAll('[name="'+f.id+'"]').forEach(x=>{if(x.type==='checkbox'||x.type==='radio')x.checked=Array.isArray(f.value)?f.value.includes(x.value):f.value===x.value;else x.value=f.value})})}catch(e){}
+form.addEventListener('input',save);form.addEventListener('change',save);form.addEventListener('submit',e=>e.preventDefault());progress();
+document.getElementById('export').onclick=()=>{
+const a=answers(), lines=['ماركت الحسين — إجابات متطلبات الأعمال'];let section='';
+a.forEach(f=>{if(f.section!==section){section=f.section;lines.push('',section)}lines.push(f.q+' : '+(Array.isArray(f.value)?f.value.join('، ')||'لم يُجب':f.value||'لم يُجب'))});
+const url=URL.createObjectURL(new Blob(['\ufeff'+lines.join('\n')],{type:'text/plain;charset=utf-8'}));const link=el('a');link.href=url;link.download='Market-Al-Hussein-Answers.txt';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);document.getElementById('status').textContent='تم طلب تنزيل ملف الإجابات.';
+};
+document.getElementById('print').onclick=()=>window.print();
+document.getElementById('reset').onclick=()=>{if(confirm('هل تريد مسح جميع الإجابات؟')){form.reset();save()}};
+</script>
+</body></html>
